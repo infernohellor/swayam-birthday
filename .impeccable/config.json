@@ -1,0 +1,41 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-11-27T13:22:16.316Z",
+        "reason": "User's brief named Montserrat as a preferred supporting font"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "css/style.css"
+        ],
+        "createdAt": "2026-11-27T13:22:16.469Z",
+        "reason": "User's brief asked for gold foil-inspired typography on the name"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T13:22:16.618Z",
+        "reason": "User's brief asked for gold foil-inspired typography (envelope card name)"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T13:22:16.784Z",
+        "reason": "User's brief asked for subtle glow effects and sophisticated lighting in Midnight Gold"
+      }
+    ]
+  }
+}

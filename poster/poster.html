@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Swayam — Birthday Celebration Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1080px 1350px; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; background: #05060a; }
+  .poster {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    color: #f4ecdc; text-align: center;
+    font-family: "Montserrat", sans-serif;
+    background:
+      radial-gradient(70% 38% at 50% 30%, rgba(201,160,78,.16), transparent 70%),
+      radial-gradient(90% 60% at 50% 45%, #121a3a 0%, #0a0f24 45%, #05060a 100%);
+  }
+  svg.layer { position: absolute; inset: 0; width: 1080px; height: 1350px; }
+
+  .content { position: absolute; inset: 0; }
+  .kicker {
+    position: absolute; top: 300px; left: 0; right: 0;
+    font-size: 22px; font-weight: 500; letter-spacing: .55em; padding-left: .55em;
+    color: #f3d58a; text-transform: uppercase;
+  }
+  .celebrate {
+    position: absolute; top: 352px; left: 0; right: 0;
+    font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 300;
+    font-size: 36px; letter-spacing: .06em; color: rgba(244,236,220,.75);
+  }
+  .occasion {
+    position: absolute; top: 628px; left: 0; right: 0;
+    font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 400;
+    font-size: 58px; letter-spacing: .03em; color: #e8d3a2;
+  }
+
+  .details {
+    position: absolute; top: 850px; left: 120px; right: 120px;
+    display: grid; grid-template-columns: 1fr 1.25fr 1fr;
+  }
+  .detail { display: grid; justify-items: center; gap: 12px; padding: 0 10px; position: relative; }
+  .detail + .detail::before {
+    content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(201,160,78,.6), transparent);
+  }
+  .detail svg { width: 30px; height: 30px; fill: none; stroke: #c9a04e; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .label { font-size: 15px; font-weight: 500; letter-spacing: .45em; padding-left: .45em; color: rgba(232,211,162,.65); text-transform: uppercase; }
+  .value {
+    font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 33px;
+    letter-spacing: .09em; text-transform: uppercase; line-height: 1.2; color: #f4ecdc;
+    font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1;
+  }
+  .nowrap { white-space: nowrap; }
+
+  .closing {
+    position: absolute; top: 1080px; left: 150px; right: 150px;
+    font-family: "Cormorant Garamond", serif; font-weight: 300; font-size: 32px; line-height: 1.5;
+    color: rgba(244,236,220,.78);
+  }
+  .closing em { display: block; margin-top: 10px; font-style: italic; font-weight: 400; color: #f3d58a; }
+</style>
+</head>
+<body>
+<div class="poster" id="poster">
+  <!-- Background art: sunburst, dust, frames, arch, ornaments -->
+  <svg class="layer" viewBox="0 0 1080 1350" aria-hidden="true">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f6e0a4"/><stop offset=".5" stop-color="#c9a04e"/><stop offset="1" stop-color="#8d6624"/>
+      </linearGradient>
+      <radialGradient id="burstFade" cx="540" cy="572" r="560" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f3d58a" stop-opacity=".22"/>
+        <stop offset=".7" stop-color="#f3d58a" stop-opacity=".05"/>
+        <stop offset="1" stop-color="#f3d58a" stop-opacity="0"/>
+      </radialGradient>
+      <symbol id="orn" viewBox="0 0 80 80">
+        <g fill="none" stroke="url(#g)" stroke-width="1.1" stroke-linecap="round">
+          <path d="M4 40 V10 Q4 4 10 4 H40"/>
+          <path d="M12 52 V18 Q12 12 18 12 H52" opacity=".55"/>
+          <path d="M4 4 Q22 8 26 26 Q8 22 4 4 Z" opacity=".9"/>
+          <circle cx="26" cy="26" r="1.8" fill="url(#g)" stroke="none"/>
+          <path d="M40 4 q6 4 12 0" opacity=".7"/>
+          <path d="M4 40 q4 6 0 12" opacity=".7"/>
+        </g>
+      </symbol>
+      <clipPath id="archClip"><path d="M180 790 V510 A360 360 0 0 1 900 510 V790 Z"/></clipPath>
+    </defs>
+
+    <!-- sunburst rays inside the arch -->
+    <g id="burst" clip-path="url(#archClip)" stroke="url(#burstFade)" stroke-width="1"></g>
+
+    <!-- outer frames -->
+    <rect x="40" y="40" width="1000" height="1270" fill="none" stroke="url(#g)" stroke-width="1.6" opacity=".85"/>
+    <rect x="54" y="54" width="972" height="1242" fill="none" stroke="#c9a04e" stroke-width="1" opacity=".3"/>
+
+    <!-- art-deco arch -->
+    <path d="M180 790 V510 A360 360 0 0 1 900 510 V790" fill="none" stroke="#c9a04e" stroke-width="1.4" opacity=".8"/>
+    <path d="M196 790 V510 A344 344 0 0 1 884 510 V790" fill="none" stroke="#c9a04e" stroke-width="1" opacity=".28"/>
+    <!-- arch keystone -->
+    <g transform="translate(540 150)">
+      <path d="M0 -12 L9 0 L0 12 L-9 0 Z" fill="url(#g)"/>
+      <path d="M-60 0 H-20 M20 0 H60" stroke="#c9a04e" stroke-width="1"/>
+    </g>
+    <!-- arch base caps -->
+    <path d="M160 790 H216 M864 790 H920" stroke="#c9a04e" stroke-width="1.4"/>
+
+    <!-- corner ornaments -->
+    <use href="#orn" x="30" y="30" width="110" height="110"/>
+    <use href="#orn" x="30" y="30" width="110" height="110" transform="translate(1080 0) scale(-1 1)"/>
+    <use href="#orn" x="30" y="30" width="110" height="110" transform="translate(0 1350) scale(1 -1)"/>
+    <use href="#orn" x="30" y="30" width="110" height="110" transform="translate(1080 1350) scale(-1 -1)"/>
+
+    <!-- kicker rules -->
+    <path d="M262 313 H332 M748 313 H818" stroke="#c9a04e" stroke-width="1"/>
+
+    <!-- divider under occasion -->
+    <g transform="translate(540 740)">
+      <path d="M-170 0 H-18 M18 0 H170" stroke="#c9a04e" stroke-width="1"/>
+      <path d="M0 -8 L8 0 L0 8 L-8 0 Z" fill="none" stroke="#c9a04e" stroke-width="1.2"/>
+    </g>
+
+    <!-- divider above closing -->
+    <path d="M490 1040 H590" stroke="#c9a04e" stroke-width="1" opacity=".55"/>
+
+    <!-- monogram crest -->
+    <g transform="translate(480 168)">
+      <g id="laurel" fill="url(#g)"></g>
+      <circle cx="60" cy="60" r="33" fill="#0b1026" stroke="url(#g)" stroke-width="1.3"/>
+      <circle cx="60" cy="60" r="28.5" fill="none" stroke="#c9a04e" stroke-width=".6" opacity=".55"/>
+      <text x="60" y="73" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="38" font-weight="500" fill="url(#g)">S</text>
+    </g>
+
+    <!-- gold dust -->
+    <g id="dust"></g>
+  </svg>
+
+  <!-- Name: SVG text so the gold foil survives PDF export -->
+  <svg class="layer" viewBox="0 0 1080 1350" role="img" aria-label="SWAYAM">
+    <defs>
+      <linearGradient id="foil" x1="280" y1="430" x2="820" y2="600" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#8a6420"/>
+        <stop offset=".18" stop-color="#c9a04e"/>
+        <stop offset=".34" stop-color="#f8e6ae"/>
+        <stop offset=".48" stop-color="#d9b465"/>
+        <stop offset=".6" stop-color="#9a7228"/>
+        <stop offset=".76" stop-color="#e9c97c"/>
+        <stop offset=".86" stop-color="#fff1c6"/>
+        <stop offset="1" stop-color="#b88a35"/>
+      </linearGradient>
+      <filter id="emboss" x="-10%" y="-30%" width="120%" height="160%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="glowBlur"/>
+        <feFlood flood-color="#c9a04e" flood-opacity=".35"/>
+        <feComposite in2="glowBlur" operator="in" result="glow"/>
+        <feOffset in="SourceAlpha" dy="3" result="off"/>
+        <feGaussianBlur in="off" stdDeviation="2" result="offBlur"/>
+        <feFlood flood-color="#000" flood-opacity=".75"/>
+        <feComposite in2="offBlur" operator="in" result="shadow"/>
+        <feMerge><feMergeNode in="glow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <text x="549" y="572" text-anchor="middle"
+          font-family="Cormorant Garamond, Georgia, serif" font-weight="500" font-size="150"
+          letter-spacing="18" fill="url(#foil)" filter="url(#emboss)">SWAYAM</text>
+    <text x="549" y="572" text-anchor="middle"
+          font-family="Cormorant Garamond, Georgia, serif" font-weight="500" font-size="150"
+          letter-spacing="18" fill="none" stroke="#fff4d0" stroke-width=".6" opacity=".35">SWAYAM</text>
+  </svg>
+
+  <div class="content">
+    <div class="kicker">You're Invited</div>
+    <div class="celebrate">To celebrate</div>
+    <div class="occasion">Birthday Celebration</div>
+
+    <div class="details">
+      <div class="detail">
+        <svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        <div class="label">Date</div>
+        <div class="value">2nd<br>December</div>
+      </div>
+      <div class="detail">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <div class="label">Time</div>
+        <div class="value nowrap">4:00 PM<br>– 7:00 PM</div>
+      </div>
+      <div class="detail">
+        <svg viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="label">Venue</div>
+        <div class="value">Al-Khair<br>Building</div>
+      </div>
+    </div>
+
+    <div class="closing">
+      An evening of celebration, laughter<br>and unforgettable memories.
+      <em>Hope to see you there!</em>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Deterministic decoration (seeded) so every export is identical.
+  (function () {
+    var NS = "http://www.w3.org/2000/svg", seed = 20251202;
+    function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+
+    var burst = document.getElementById("burst");
+    for (var i = 1; i < 48; i++) {
+      var a = Math.PI + (Math.PI * i) / 48;
+      var l = document.createElementNS(NS, "line");
+      l.setAttribute("x1", 540); l.setAttribute("y1", 572);
+      l.setAttribute("x2", 540 + Math.cos(a) * 900); l.setAttribute("y2", 572 + Math.sin(a) * 900);
+      if (i % 2) l.setAttribute("opacity", ".5");
+      burst.appendChild(l);
+    }
+
+    var laurel = document.getElementById("laurel");
+    function leaf(a, r, tilt) {
+      var rad = a * Math.PI / 180, cx = 60 + Math.cos(rad) * r, cy = 60 + Math.sin(rad) * r;
+      var e = document.createElementNS(NS, "ellipse");
+      e.setAttribute("cx", cx.toFixed(2)); e.setAttribute("cy", cy.toFixed(2));
+      e.setAttribute("rx", "5.6"); e.setAttribute("ry", "2.1");
+      e.setAttribute("transform", "rotate(" + (a + 90 + tilt).toFixed(1) + " " + cx.toFixed(2) + " " + cy.toFixed(2) + ")");
+      laurel.appendChild(e);
+    }
+    for (var k = 0; k < 9; k++) {
+      var t = k / 8, flip = k % 2 ? 1 : -1;
+      leaf(112 + t * 128, 41 + flip * 3.2, -flip * 28);
+      leaf(68 - t * 128, 41 + flip * 3.2, flip * 28);
+    }
+    var stem = document.createElementNS(NS, "path");
+    stem.setAttribute("d", "M44.6 98 A41 41 0 0 1 39.5 24.5 M75.4 98 A41 41 0 0 0 80.5 24.5");
+    stem.setAttribute("fill", "none"); stem.setAttribute("stroke", "#c9a04e"); stem.setAttribute("stroke-width", ".8");
+    laurel.appendChild(stem);
+
+    var dust = document.getElementById("dust");
+    for (var j = 0; j < 140; j++) {
+      var c = document.createElementNS(NS, "circle");
+      var x = 60 + rnd() * 960, y = 60 + rnd() * 1230;
+      // keep the text areas calmer
+      var calm = (y > 150 && y < 300 && x > 420 && x < 660) || (y > 270 && y < 780 && x > 250 && x < 830) || (y > 800 && y < 1180 && x > 140 && x < 940);
+      var r = (calm ? 0.6 : 0.8) + rnd() * (calm ? 0.8 : 2.0);
+      c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); c.setAttribute("r", r.toFixed(2));
+      c.setAttribute("fill", rnd() > 0.7 ? "#fff1c6" : "#d9b465");
+      c.setAttribute("opacity", ((calm ? 0.15 : 0.3) + rnd() * 0.5).toFixed(2));
+      dust.appendChild(c);
+    }
+  })();
+</script>
+</body>
+</html>
